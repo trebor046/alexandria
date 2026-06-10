@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Alexandria - Restaurar senha</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #eef2f8;
+               display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .caixa { width: 320px; background: #fff; border: 1px solid #d6deea; border-radius: 6px; }
+        .topo { background: #1f3a5f; color: #fff; padding: 16px; text-align: center;
+                border-radius: 6px 6px 0 0; }
+        .topo h1 { margin: 0; font-size: 18px; letter-spacing: 1px; }
+        .corpo { padding: 20px; }
+        label { display: block; font-size: 13px; margin: 10px 0 4px; color: #334; }
+        input { width: 100%; padding: 9px; border: 1px solid #c3ccda; border-radius: 4px;
+                box-sizing: border-box; font-size: 14px; }
+        button { margin-top: 16px; width: 100%; padding: 10px; border: none; border-radius: 4px;
+                 background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        .links { margin-top: 14px; font-size: 13px; text-align: center; }
+        .links a { color: #2563eb; text-decoration: none; }
+        .msg { margin-top: 14px; padding: 8px; border-radius: 4px; font-size: 13px; text-align: center;
+               background: #fde2e0; color: #a83224; }
+    </style>
+</head>
+<body>
+    <div class="caixa">
+        <div class="topo"><h1>Restaurar senha</h1></div>
+        <div class="corpo">
+            <form action="/restaurar-senha" method="post">
+                <label>Usuário</label>
+                <input type="text" name="usuario" required>
+                <label>Nova senha</label>
+                <input type="password" name="novaSenha" required>
+                <button type="submit">Alterar senha</button>
+            </form>
+            <div class="msg" th:if="${param.erro}">Usuário não encontrado ou senha inválida.</div>
+            <div class="links"><a href="/login">Voltar ao login</a></div>
+        </div>
+    </div>
+</body>
+</html>

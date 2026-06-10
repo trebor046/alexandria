@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALEXANDRIA — Biblioteca</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>📚 ALEXANDRIA</h1>
+    <p>Sistema de Biblioteca</p>
+  </header>
+
+  <main class="container">
+    <!-- Mensagens de status / erro -->
+    <div id="mensagem" class="mensagem oculto"></div>
+
+    <!-- Formulário de cadastro / edição de livro -->
+    <section class="card">
+      <h2 id="form-titulo">Cadastrar Livro</h2>
+      <form id="form-livro">
+        <input type="hidden" id="livro-id" />
+
+        <div class="campos">
+          <label>
+            Título
+            <input type="text" id="titulo" required />
+          </label>
+
+          <label>
+            Autor
+            <input type="text" id="autor" required />
+          </label>
+
+          <label>
+            Ano de Lançamento
+            <input type="number" id="anoLancamento" min="0" />
+          </label>
+
+          <label>
+            Número de Páginas
+            <input type="number" id="numeroPaginas" min="0" />
+          </label>
+
+          <label>
+            Quantidade Disponível
+            <input type="number" id="quantidadeDisponivel" min="0" />
+          </label>
+
+          <label class="largo">
+            Sinopse
+            <textarea id="sinopse" rows="3"></textarea>
+          </label>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" class="btn btn-primario">Salvar</button>
+          <button type="button" id="btn-cancelar" class="btn btn-secundario oculto">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lista de livros -->
+    <section class="card">
+      <div class="cabecalho-lista">
+        <h2>Livros</h2>
+        <button id="btn-recarregar" class="btn btn-secundario">↻ Recarregar</button>
+      </div>
+      <div class="tabela-wrapper">
+        <table id="tabela-livros">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Ano</th>
+              <th>Págs.</th>
+              <th>Qtd.</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-livros">
+            <!-- preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detalhe + comentários do livro selecionado -->
+    <section id="painel-comentarios" class="card oculto">
+      <h2 id="comentarios-titulo">Comentários</h2>
+
+      <form id="form-comentario">
+        <input type="hidden" id="comentario-id" />
+        <div class="campos">
+          <label>
+            Autor do comentário
+            <input type="text" id="comentario-autor" required />
+          </label>
+          <label class="largo">
+            Texto
+            <textarea id="comentario-texto" rows="2" required></textarea>
+          </label>
+        </div>
+        <div class="acoes-form">
+          <button type="submit" class="btn btn-primario">Adicionar comentário</button>
+          <button type="button" id="btn-cancelar-comentario" class="btn btn-secundario oculto">Cancelar</button>
+          <button type="button" id="btn-fechar-comentarios" class="btn btn-secundario">Fechar</button>
+        </div>
+      </form>
+
+      <ul id="lista-comentarios" class="comentarios"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

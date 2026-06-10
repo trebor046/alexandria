@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Alexandria - Cadastro de Livro</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #eef2f8; color: #1f2937; }
+        header { background: #1f3a5f; color: #fff; padding: 12px 24px; display: flex;
+                 align-items: center; gap: 16px; }
+        header h1 { margin: 0; font-size: 20px; letter-spacing: 2px; }
+        header a { margin-left: auto; color: #fff; text-decoration: none; background: #2c4f7c;
+                   padding: 8px 14px; border-radius: 4px; font-size: 14px; }
+        .container { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+        form { background: #fff; border: 1px solid #d6deea; border-radius: 6px; padding: 24px; }
+        h2 { margin: 0 0 16px; color: #1f3a5f; }
+        label { display: block; margin: 12px 0 4px; font-size: 14px; font-weight: 600; color: #334; }
+        input, textarea { width: 100%; padding: 9px; border: 1px solid #c3ccda; border-radius: 4px;
+                          font-size: 14px; box-sizing: border-box; }
+        textarea { resize: vertical; min-height: 90px; }
+        .actions { margin-top: 20px; display: flex; gap: 10px; }
+        button { background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 4px;
+                 font-size: 14px; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        a.cancel { padding: 10px 20px; text-decoration: none; color: #374151; }
+
+        /* Tabela de gerenciamento abaixo do form */
+        .gerenciar { margin-top: 28px; }
+        .gerenciar h3 { color: #1f3a5f; }
+        table { width: 100%; border-collapse: collapse; background: #fff;
+                border: 1px solid #d6deea; border-radius: 6px; overflow: hidden; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eef0f4; font-size: 14px; }
+        th { background: #1f3a5f; color: #fff; }
+        tbody tr:hover { background: #f3f6fb; }
+        .acoes a { font-size: 13px; text-decoration: none; padding: 5px 10px; border-radius: 4px;
+                   color: #fff; margin-right: 4px; }
+        .acoes a.editar { background: #4b5563; }
+        .acoes a.excluir { background: #dc2626; }
+        .vazio { text-align: center; color: #6b7280; padding: 20px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>ALEXANDRIA</h1>
+    <a th:href="@{/livros}">Voltar</a>
+</header>
+<div class="container">
+
+    <form th:action="@{/livros/salvar}" th:object="${livro}" method="post">
+        <h2 th:text="${livro.id} != null ? 'Editar livro' : 'Cadastrar livro'">Cadastrar livro</h2>
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Título</label>
+        <input type="text" th:field="*{titulo}" required>
+
+        <label>Autor</label>
+        <input type="text" th:field="*{autor}">
+
+        <label>Ano de lançamento</label>
+        <input type="number" th:field="*{anoLancamento}">
+
+        <label>Número de páginas</label>
+        <input type="number" th:field="*{numeroPaginas}">
+
+        <label>Quantidade disponível</label>
+        <input type="number" th:field="*{quantidadeDisponivel}">
+
+        <label>Sinopse</label>
+        <textarea th:field="*{sinopse}"></textarea>
+
+        <div class="actions">
+            <button type="submit">Salvar</button>
+            <a class="cancel" th:href="@{/livros}">Cancelar</a>
+        </div>
+    </form>
+
+    <!-- Tabela de gerenciamento (Editar / Excluir) -->
+    <div class="gerenciar">
+        <h3>Livros cadastrados</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Título</th><th>Autor</th><th>Ano</th><th>Págs.</th><th>Qtd.</th><th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="l : ${livros}">
+                <td th:text="${l.titulo}">Título</td>
+                <td th:text="${l.autor}">Autor</td>
+                <td th:text="${l.anoLancamento}">2024</td>
+                <td th:text="${l.numeroPaginas}">100</td>
+                <td th:text="${l.quantidadeDisponivel}">1</td>
+                <td class="acoes">
+                    <a class="editar" th:href="@{/livros/editar/{id}(id=${l.id})}">Editar</a>
+                    <a class="excluir" th:href="@{/livros/excluir/{id}(id=${l.id})}"
+                       onclick="return confirm('Excluir este livro?');">Excluir</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(livros)}">
+                <td class="vazio" colspan="6">Nenhum livro cadastrado.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

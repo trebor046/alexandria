@@ -1,0 +1,13 @@
+com\alexandria\biblioteca\service\LivroService.class
+com\alexandria\biblioteca\controller\ComentarioRestController.class
+com\alexandria\biblioteca\service\ComentarioService.class
+com\alexandria\biblioteca\controller\LivroWebController.class
+com\alexandria\biblioteca\model\Livro.class
+com\alexandria\biblioteca\controller\LivroRestController.class
+com\alexandria\biblioteca\model\Comentario.class
+com\alexandria\biblioteca\repository\ComentarioRepository.class
+com\alexandria\biblioteca\config\AuthInterceptor.class
+com\alexandria\biblioteca\config\WebConfig.class
+com\alexandria\biblioteca\controller\LoginController.class
+com\alexandria\biblioteca\BibliotecaApplication.class
+com\alexandria\biblioteca\repository\LivroRepository.class
