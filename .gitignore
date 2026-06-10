@@ -1,0 +1,20 @@
+# Build do Maven (backend Spring Boot)
+Biblioteca/target/
+
+# Build do projeto Eclipse antigo (Swing)
+bin/
+*.class
+
+# Metadados de IDE
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# Logs / temporarios
+*.log
+*.tmp
+
+# Sistema
+Thumbs.db
+.DS_Store
