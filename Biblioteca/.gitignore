@@ -1,0 +1,10 @@
+# Build do Maven
+target/
+
+# Arquivos de IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
